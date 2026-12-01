@@ -27,13 +27,17 @@ from app.warp import generate_keypair  # noqa: E402
 
 FIXTURE = (REPO_ROOT / "tests" / "fixtures" / "warp").read_text(encoding="utf-8")
 
+# A real 32-byte X25519 key so `sing-box check` accepts the generated config.
+_FAKE_PRIVATE_KEY, _ = generate_keypair()
+
 FAKE_IDENTITY = {
     "device_id": "test-device",
-    "private_key": "aGVsbG8tdGhpcy1pcy1hLXRlc3QtcHJpdmF0ZS1rZXktMDEyMzQ1",
+    "private_key": _FAKE_PRIVATE_KEY,
     "address_v4": "172.16.0.2",
     "address_v6": "2606:4700:110:8f72::",
-    "peer_public_key": "bmXOC+F1FxEMF7dy0kW5gpHRoDRBv+F6tLXdcwgLp+6g=",
+    "peer_public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
     "endpoint": "engage.cloudflareclient.com:2408",
+    "client_id": "AQID",  # base64 of [1, 2, 3]
     "license": "test-license",
 }
 
@@ -99,6 +103,8 @@ class TestSingboxConfig(unittest.TestCase):
         self.assertEqual(peer["port"], 894)
         self.assertEqual(peer["public_key"], FAKE_IDENTITY["peer_public_key"])
         self.assertIn("0.0.0.0/0", peer["allowed_ips"])
+        # reserved comes from the registration client_id ([1, 2, 3])
+        self.assertEqual(peer["reserved"], [1, 2, 3])
 
         tun = conf["inbounds"][0]
         self.assertEqual(tun["type"], "tun")
@@ -135,6 +141,22 @@ class TestWarpKeys(unittest.TestCase):
             raw = base64.b64decode(key)
             self.assertEqual(len(raw), 32)
         self.assertNotEqual(priv, pub)
+
+    def test_warp_peer_key_is_valid_32_byte_base64(self) -> None:
+        # Regression: an off-by-one typo here made `sing-box check` fail in CI.
+        import base64
+
+        from app.warp import WARP_PEER_PUBLIC_KEY
+
+        self.assertEqual(len(WARP_PEER_PUBLIC_KEY), 44)
+        self.assertEqual(len(base64.b64decode(WARP_PEER_PUBLIC_KEY, validate=True)), 32)
+
+    def test_reserved_from_client_id(self) -> None:
+        from app.warp import client_id_to_reserved
+
+        self.assertEqual(client_id_to_reserved("AQID"), [1, 2, 3])
+        self.assertIsNone(client_id_to_reserved(None))
+        self.assertIsNone(client_id_to_reserved("not-valid!!"))
 
 
 class TestHttpApi(unittest.TestCase):

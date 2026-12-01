@@ -29,8 +29,21 @@ HEADERS = {
 }
 
 # Cloudflare's well-known WARP peer public key (constant for all devices).
-WARP_PEER_PUBLIC_KEY = "bmXOC+F1FxEMF7dy0kW5gpHRoDRBv+F6tLXdcwgLp+6g="
+WARP_PEER_PUBLIC_KEY = "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
 DEFAULT_WARP_ENDPOINT = "engage.cloudflareclient.com:2408"
+
+
+def client_id_to_reserved(client_id: str | None) -> list[int] | None:
+    """Decode the registration's client_id (base64) into WireGuard reserved bytes."""
+    if not client_id:
+        return None
+    try:
+        raw = base64.b64decode(client_id)
+    except Exception:
+        return None
+    if len(raw) == 3:
+        return list(raw)
+    return None
 
 
 def _clamp_private(raw: bytearray) -> bytes:
@@ -105,6 +118,8 @@ def register(timeout: float = 25.0) -> Dict[str, Any]:
         "address_v6": addresses.get("v6"),
         "peer_public_key": peer.get("public_key") or WARP_PEER_PUBLIC_KEY,
         "endpoint": _endpoint_with_port(peer_endpoint),
+        # client_id base64 → WireGuard `reserved` bytes used by WARP handshakes.
+        "client_id": config.get("client_id"),
         "license": (data.get("account") or {}).get("license"),
         "created_at": _dt.datetime.now(_dt.timezone.utc).isoformat(),
     }
@@ -138,6 +153,7 @@ def reset_identity() -> None:
             "address_v6": None,
             "peer_public_key": None,
             "endpoint": None,
+            "client_id": None,
             "license": None,
             "created_at": None,
         }

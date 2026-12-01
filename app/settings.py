@@ -72,6 +72,7 @@ _IDENTITY_DEFAULTS: Dict[str, Any] = {
     "address_v6": None,
     "peer_public_key": None,
     "endpoint": None,
+    "client_id": None,
     "license": None,
     "created_at": None,
 }

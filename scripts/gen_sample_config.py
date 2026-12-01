@@ -24,8 +24,9 @@ FAKE_IDENTITY = {
     "private_key": "4G3b0mQ0kR7v9cL2xJ8pW5tY1nF6hD3sQaZbCeUgViO=",
     "address_v4": "172.16.0.2",
     "address_v6": "2606:4700:110:8f72::",
-    "peer_public_key": "bmXOC+F1FxEMF7dy0kW5gpHRoDRBv+F6tLXdcwgLp+6g=",
+    "peer_public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
     "endpoint": "engage.cloudflareclient.com:2408",
+    "client_id": "AQID",
     "license": "ci-license",
 }
 

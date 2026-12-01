@@ -205,6 +205,11 @@ def build_singbox_config(server: Server, identity: Dict[str, Any], log_level: st
                         or warp_mod.WARP_PEER_PUBLIC_KEY,
                         "allowed_ips": ["0.0.0.0/0", "::/0"],
                         "persistent_keepalive_interval": 25,
+                        **(
+                            {"reserved": reserved}
+                            if (reserved := warp_mod.client_id_to_reserved(identity.get("client_id")))
+                            else {}
+                        ),
                     }
                 ],
             }
