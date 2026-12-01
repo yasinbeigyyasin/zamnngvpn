@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zamn VPN</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" type="image/png" href="/static/icon.png" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/static/icon.png" alt="" class="brand-logo" />
+        <div class="brand-text">
+          <strong>Zamn VPN</strong>
+          <span id="brandVersion">v—</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0v6a2 2 0 0 1-2 2h-3v-6h5M4 12v6a2 2 0 0 0 2 2h3v-6H4"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-view="profiles">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Profiles
+          <span class="nav-badge" id="navProfileCount">0</span>
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+        <button class="nav-btn" data-view="logs">
+          <svg viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+          Logs
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="core-pill" id="corePill" title="VPN core status">
+          <span class="dot"></span><span id="coreText">core —</span>
+        </div>
+        <div class="profile-source" id="profileSource">loading profile…</div>
+      </div>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <main class="main">
+
+      <!-- ---------- Dashboard ---------- -->
+      <section class="view active" id="view-home">
+        <header class="view-head">
+          <h1>Dashboard</h1>
+          <div class="mode-chip" id="modeChip">TUN</div>
+        </header>
+
+        <div class="hero card">
+          <button class="power" id="powerBtn" aria-label="Connect">
+            <span class="power-ring"></span>
+            <span class="power-core">
+              <svg class="power-glyph" viewBox="0 0 24 24">
+                <path d="M12 3v9" />
+                <path d="M6.7 6.7a8 8 0 1 0 10.6 0" />
+              </svg>
+            </span>
+          </button>
+          <div class="hero-state">
+            <div class="state-title" id="stateTitle">Disconnected</div>
+            <div class="state-sub" id="stateSub">Choose a profile and press connect</div>
+            <div class="state-profile" id="stateProfile"></div>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-block">
+              <span class="meta-label">Duration</span>
+              <span class="meta-value" id="durationValue">—</span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label">Mode</span>
+              <span class="meta-value" id="modeValue">Full device (TUN)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat card">
+            <div class="stat-icon down">↓</div>
+            <div class="stat-body">
+              <span class="stat-label">Download</span>
+              <span class="stat-value" id="rateDown">—</span>
+            </div>
+          </div>
+          <div class="stat card">
+            <div class="stat-icon up">↑</div>
+            <div class="stat-body">
+              <span class="stat-label">Upload</span>
+              <span class="stat-value" id="rateUp">—</span>
+            </div>
+          </div>
+          <div class="stat card">
+            <div class="stat-icon down">⇊</div>
+            <div class="stat-body">
+              <span class="stat-label">Total down</span>
+              <span class="stat-value" id="totalDown">—</span>
+            </div>
+          </div>
+          <div class="stat card">
+            <div class="stat-icon up">⇈</div>
+            <div class="stat-body">
+              <span class="stat-label">Total up</span>
+              <span class="stat-value" id="totalUp">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ip-row">
+          <div class="ip-card card">
+            <span class="ip-label">Public IP</span>
+            <span class="ip-value" id="ipValue">—</span>
+            <div class="ip-tags">
+              <span class="tag" id="locTag">—</span>
+              <span class="tag warp" id="warpTag" hidden>WARP</span>
+            </div>
+          </div>
+          <div class="ip-card card">
+            <span class="ip-label">Profile</span>
+            <span class="ip-value small" id="profileValue">—</span>
+            <div class="ip-tags"><span class="tag" id="sourceTag">—</span></div>
+          </div>
+        </div>
+
+        <div class="error-banner" id="errorBanner" hidden>
+          <span id="errorText"></span>
+          <button id="errorDismiss" title="Dismiss">✕</button>
+        </div>
+      </section>
+
+      <!-- ---------- Profiles ---------- -->
+      <section class="view" id="view-profiles">
+        <header class="view-head">
+          <h1>Profiles</h1>
+          <div class="head-actions">
+            <button class="btn ghost" id="refreshProfiles">↻ Refresh config</button>
+          </div>
+        </header>
+
+        <div class="profile-meta card" id="profileMeta">
+          <div><strong id="profileTitle">—</strong></div>
+          <div class="muted" id="profileUpdated">—</div>
+        </div>
+
+        <div class="profile-list" id="profileList">
+          <div class="empty">Loading…</div>
+        </div>
+      </section>
+
+      <!-- ---------- Settings ---------- -->
+      <section class="view" id="view-settings">
+        <header class="view-head"><h1>Settings</h1></header>
+
+        <div class="settings-grid">
+          <div class="card setting-card">
+            <h3>Connection mode</h3>
+            <p class="muted">TUN routes the whole device through the VPN. System proxy only covers apps that honor the Windows proxy.</p>
+            <div class="mode-options">
+              <label class="mode-option">
+                <input type="radio" name="mode" value="tun" />
+                <span class="mode-box">
+                  <strong>Full device · TUN</strong>
+                  <small>All traffic, DNS included. Requires administrator.</small>
+                </span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="mode" value="proxy" />
+                <span class="mode-box">
+                  <strong>System proxy</strong>
+                  <small>HTTP/SOCKS5 on 127.0.0.1 · lighter, no adapter.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card setting-card">
+            <h3>General</h3>
+            <label class="switch-row">
+              <span>Start with Windows</span>
+              <input type="checkbox" id="autostartToggle" class="switch" />
+            </label>
+            <div class="field">
+              <label for="configUrl">Subscription URL</label>
+              <input type="text" id="configUrl" spellcheck="false" />
+            </div>
+            <div class="btn-row">
+              <button class="btn" id="saveSettings">Save</button>
+              <button class="btn ghost" id="refreshProfiles2">Refresh profile now</button>
+            </div>
+          </div>
+
+          <div class="card setting-card">
+            <h3>WARP identity</h3>
+            <p class="muted">Registers a fresh Cloudflare WARP device used by every profile. Only do this if connecting fails with handshake errors.</p>
+            <div class="btn-row">
+              <button class="btn danger" id="resetWarp">Re-register WARP device</button>
+            </div>
+          </div>
+
+          <div class="card setting-card">
+            <h3>About</h3>
+            <p class="muted">
+              Zamn VPN · v<span id="aboutVersion">—</span><br />
+              Core: <span id="aboutCore">—</span><br />
+              Profiles parsed from the Hiddify WARP test subscription.
+            </p>
+            <div class="btn-row">
+              <a class="btn ghost" id="supportLink" href="#" target="_blank" rel="noreferrer">Support</a>
+              <a class="btn ghost" id="webLink" href="#" target="_blank" rel="noreferrer">Website</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Logs ---------- -->
+      <section class="view" id="view-logs">
+        <header class="view-head">
+          <h1>Logs</h1>
+          <div class="head-actions">
+            <button class="btn ghost" id="reloadLogs">↻ Reload</button>
+          </div>
+        </header>
+        <div class="log-block card">
+          <h4>sing-box</h4>
+          <pre id="coreLog">—</pre>
+        </div>
+        <div class="log-block card">
+          <h4>application</h4>
+          <pre id="appLog">—</pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
