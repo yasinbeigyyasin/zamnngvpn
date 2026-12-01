@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+*.manifest
+
+# Downloaded VPN core (pulled by scripts/download_core.py / CI)
+core/
+
+# Local data / logs
+*.log
+smoke_result.json
+
+# IDE
+.idea/
+.vscode/

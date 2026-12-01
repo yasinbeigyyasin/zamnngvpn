@@ -1,0 +1,89 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Parser tests
+        run: python tests/test_parser.py
+
+      - name: Config builder tests
+        run: python tests/test_config.py
+
+      - name: Offline smoke check (no core)
+        run: python main.py --smoke
+
+  build:
+    name: Build ZamnVPN.exe (Windows)
+    runs-on: windows-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Download sing-box core
+        run: python scripts/download_core.py --platform windows-amd64
+
+      - name: Smoke check (validates config against real sing-box)
+        run: python main.py --smoke
+
+      - name: Build executable
+        run: pyinstaller build.spec --noconfirm --clean
+
+      - name: Verify artifact
+        shell: pwsh
+        run: |
+          $exe = Get-Item dist/ZamnVPN.exe
+          if (-not $exe) { throw "ZamnVPN.exe was not produced" }
+          "Built $($exe.FullName) ($([math]::Round($exe.Length/1MB,1)) MB)"
+
+      - name: Run packaged exe smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist/ZamnVPN.exe" -ArgumentList "--smoke" -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "smoke test timed out" }
+          if ($p.ExitCode -ne 0) { throw "smoke test exited with $($p.ExitCode)" }
+          if (-not (Test-Path smoke_result.json)) { throw "smoke_result.json missing" }
+          Get-Content smoke_result.json
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZamnVPN-windows-amd64
+          path: dist/ZamnVPN.exe
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ZamnVPN.exe
+          generate_release_notes: true
