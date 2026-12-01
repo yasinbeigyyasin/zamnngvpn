@@ -1,5 +1,7 @@
 # ZamnngVPN
 
+[![Build Windows EXE](https://github.com/yasinbeigyyasin/zamnngvpn/actions/workflows/build-windows.yml/badge.svg)](https://github.com/yasinbeigyyasin/zamnngvpn/actions/workflows/build-windows.yml)
+
 A Windows VPN application written in **Python** with an **HTML / CSS / JS** user
 interface. It consumes the Hiddify WARP profile
 
@@ -42,8 +44,9 @@ The Windows `.exe` is built automatically by **GitHub Actions**.
 
 ## Download
 
-Grab **`ZamnngVPN.exe`** from the *Actions → Build Windows EXE* artifacts, or
-from the latest **GitHub Release** if a `v*` tag was published.
+**[⬇ ZamnngVPN.exe (v0.1.0, 43 MB)](https://github.com/yasinbeigyyasin/zamnngvpn/releases/download/v0.1.0/ZamnngVPN.exe)**
+
+Or grab the newest build from *Actions → Build Windows EXE* → artifacts.
 
 ## Run from source
 
