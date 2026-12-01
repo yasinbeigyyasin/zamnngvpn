@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+core/
+*.spec.bak
+.idea/
+.vscode/
