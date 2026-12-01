@@ -68,7 +68,13 @@ jobs:
         shell: pwsh
         run: |
           python scripts/gen_sample_config.py sample-config.json
-          core/sing-box.exe check -c sample-config.json
+          $out = & core/sing-box.exe check -c sample-config.json 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $flat = ($out -replace '\s+', ' ').Trim()
+            Write-Host "::error title=sing-box check failed::$flat"
+            exit 1
+          }
           Write-Host "sing-box accepted the generated config"
 
       - name: Build executable
