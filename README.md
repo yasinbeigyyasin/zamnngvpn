@@ -1,10 +1,14 @@
 # Zamn VPN 🛡️
 
+[![Build Windows EXE](https://github.com/yasinbeigyyasin/zamnngvpn/actions/workflows/build.yml/badge.svg)](https://github.com/yasinbeigyyasin/zamnngvpn/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/yasinbeigyyasin/zamnngvpn?label=download)](https://github.com/yasinbeigyyasin/zamnngvpn/releases/latest)
+
 A **Windows VPN client** written in **Python** with an **HTML/CSS/JS** interface, powered by the
 [sing-box](https://github.com/SagerNet/sing-box) core and the WARP/Psiphon test subscription from
 [hiddify-app](https://raw.githubusercontent.com/hiddify/hiddify-app/refs/heads/main/test.configs/warp).
 
-The packaged **`ZamnVPN.exe`** is built automatically by **GitHub Actions**.
+**⬇ Download [`ZamnVPN.exe`](https://github.com/yasinbeigyyasin/zamnngvpn/releases/latest)**
+— built automatically by **GitHub Actions** on every push (and attached to each `v*` release).
 
 ---
 
